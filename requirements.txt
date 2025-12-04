@@ -1,0 +1,6 @@
+flask
+scikit-learn
+torch
+onnx
+python-dotenv
+
