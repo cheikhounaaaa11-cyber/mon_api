@@ -1,20 +1,23 @@
-# Utilise une image Python légère
+# Image Python officielle
 FROM python:3.11-slim
 
-# Définir le répertoire de travail
+# Répertoire de travail dans le conteneur
 WORKDIR /app
 
-# Copier tout le code dans le conteneur
-COPY . .
+# Copier le fichier requirements pour installer les dépendances
+COPY requirements.txt .
 
-# Installer les dépendances
+# Installer les dépendances Python
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Render définit la variable d'environnement PORT automatiquement
-ENV PORT=5000
+# Copier le reste de l'application
+COPY . .
 
-# Démarrer l'app avec Gunicorn (serveur de production)
-CMD ["gunicorn", "app:app", "--bind", "0.0.0.0:5000"] 
+# Indiquer le port utilisé par l'application
+EXPOSE 5000
+
+# Lancer l'application avec Gunicorn sur le port 5000
+CMD ["gunicorn", "app:app", "--bind", "0.0.0.0:5000"]
 
 
 
