@@ -13,11 +13,11 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Copier le reste de l'application
 COPY . .
 
-# Indiquer le port utilisé par l'application
-EXPOSE 5000
+# Exposer le port (Render utilisera le port dynamique)
+EXPOSE $PORT
 
-# Lancer l'application avec Gunicorn sur le port 5000
-CMD ["gunicorn", "app:app", "--bind", "0.0.0.0:5000"]
+# Lancer l'application avec Gunicorn sur le port dynamique fourni par Render
+CMD ["gunicorn", "app:app", "--bind", "0.0.0.0:$PORT"]
 
 
 
