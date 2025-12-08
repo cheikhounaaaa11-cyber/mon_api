@@ -1,10 +1,9 @@
-from flask import Flask, request, jsonify
-import pickle
-import numpy as np
-import os
+from flask import Flask, request, jsonify, send_from_directory
+from flask_cors import CORS
+import pickle, numpy as np, os
 
 app = Flask(__name__)
-
+CORS(app)
 # ====================================================
 # Chargement des modèles en toute sécurité
 # ====================================================
@@ -44,6 +43,12 @@ def home():
 # ====================================================
 # Route /predict
 # ====================================================
+
+@app.route('/test_predict')
+def test_predict():
+    return send_from_directory('static', 'test_predict.html')
+
+
 
 @app.route("/predict", methods=["POST"])
 def predict():
